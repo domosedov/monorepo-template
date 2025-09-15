@@ -8,10 +8,10 @@ interface ButtonProps {
   appName: string;
 }
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
+export const Button = ({ children, className: _, appName }: ButtonProps) => {
   return (
     <button
-      className={className}
+      className={`bg-brand-purple border-8 border-brand-blue text-red-500 px-4 py-2 rounded-md`}
       onClick={() => alert(`Hello from your ${appName} app!`)}
     >
       {children}
