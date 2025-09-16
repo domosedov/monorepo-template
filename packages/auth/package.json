@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {},
+  "exports": {
+    ".": "./src/auth.ts",
+    "./client": "./src/client.ts"
+  },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "typescript": "^5.9.2"

@@ -11,9 +11,11 @@ export const todosListContract = oc
   .route({ method: "GET", path: "/todos" })
   .input(
     z.object({
-      query: z.object({
-        q: z.string().optional(),
-      }),
+      query: z
+        .object({
+          q: z.string().optional(),
+        })
+        .optional(),
     })
   )
   .output(z.array(todoSchema));

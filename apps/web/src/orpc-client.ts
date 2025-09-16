@@ -7,12 +7,12 @@ import { todosContract } from "@repo/api/contract";
 const link = new OpenAPILink(todosContract, {
   url: "http://localhost:8080/rpc",
   headers: () => ({
-    "x-api-key": "my-api-key",
+    // "x-api-key": "my-api-key",
   }),
   fetch: (request, init) => {
     return globalThis.fetch(request, {
       ...init,
-      credentials: "include", // Include cookies for cross-origin requests
+      credentials: "include",
     });
   },
   interceptors: [
