@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./zod": "./src/zod.ts"
   },
   "scripts": {
     "db:migrate:dev": "prisma migrate dev",
@@ -14,9 +15,11 @@
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^24.5.0",
     "prisma": "^6.16.1",
+    "prisma-zod-generator": "^1.20.2",
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@prisma/client": "^6.16.1"
+    "@prisma/client": "^6.16.1",
+    "zod": "^4.1.8"
   }
 }

@@ -1,8 +1,9 @@
 import { oc } from "@orpc/contract";
+import { TodoSchema } from "@repo/db/zod";
 import z from "zod";
 
 export const todoSchema = z.object({
-  id: z.string(),
+  id: z.number(),
   title: z.string(),
   completed: z.boolean(),
 });
@@ -18,11 +19,17 @@ export const todosListContract = oc
         .optional(),
     })
   )
-  .output(z.array(todoSchema));
+  .output(z.array(TodoSchema));
 
 export const findTodoContract = oc
-  .route({ method: "GET", path: "/todos/{id}" })
-  .input(z.object({ id: z.string() }))
+  .route({ method: "GET", path: "/todos/{id}", inputStructure: "detailed" })
+  .input(
+    z.object({
+      params: z.object({
+        id: z.coerce.number(),
+      }),
+    })
+  )
   .errors({
     NOT_FOUND: {
       data: z.object({
@@ -30,7 +37,7 @@ export const findTodoContract = oc
       }),
     },
   })
-  .output(todoSchema);
+  .output(TodoSchema);
 
 export const todosContract = {
   todosList: todosListContract,
